@@ -1,0 +1,19 @@
+{
+  "project": "sf2",
+  "mode": "decompile",
+  "loop_mode": "campaign",
+  "goal_type": "target",
+  "limits": {
+    "max_usd": 0.0,
+    "max_wall_hours": 24.0
+  },
+  "target": {
+    "metric": "cold_boot_100seed_diff7_1cc_win_rate",
+    "value": 0.95,
+    "achieved": true,
+    "achieved_value": 0.95
+  },
+  "spent_usd": 0.0,
+  "held": {},
+  "entries": []
+}

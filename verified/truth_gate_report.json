@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "elapsed_sec": 3.9,
+  "obs_schema_hash": "0x5f20008000290002",
+  "gate1_reachability": {
+    "special_hadouken": 749,
+    "special_shoryuken": 180,
+    "special_tatsu": 1,
+    "throw_landed": 12,
+    "block_hit": 70,
+    "dmg_dealt": 3247,
+    "round_won": 12,
+    "match_won": 5
+  },
+  "gate2_5_invariants": {
+    "opponents_tested": 11,
+    "saw_hado_masked": 773,
+    "saw_air_masked": 7594,
+    "completed_episodes": 0,
+    "takeover_rate": 0.0
+  },
+  "gate4_random_floor": {
+    "rust_random_win_rate": 0.013636363636363636,
+    "rust_matches": 220,
+    "rom_random_win_rate": 0.0,
+    "rom_matches": 4
+  }
+}

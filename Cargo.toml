@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sf2-defs",
+    "crates/sf2-sim",
+    "crates/sf2-env",
+    "crates/sf2-py",
+    "crates/sf2-viewer",
+]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

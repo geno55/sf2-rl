@@ -1,0 +1,8 @@
+[package]
+name = "sf2-sim"
+version = "0.1.0"
+edition = "2021"
+description = "Pure deterministic 60Hz Street Fighter II (SNES) game-logic simulator"
+
+[dependencies]
+sf2-defs = { path = "../sf2-defs" }

@@ -1,0 +1,9 @@
+[package]
+name = "sf2-env"
+version = "0.1.0"
+edition = "2021"
+description = "Vectorized SF2 VecEnv, custom spin-wait FastPool, 72-dim ObsAdapter, and .sf2replay recorder"
+
+[dependencies]
+sf2-defs = { path = "../sf2-defs" }
+sf2-sim = { path = "../sf2-sim" }

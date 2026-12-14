@@ -1,0 +1,387 @@
+{
+  "source": "real_snes_rom_snes9x",
+  "ckpt": "runs\\sf2_routed_sota\\best.pt",
+  "obs_schema_hash": "0x5f20008000290002",
+  "elapsed_sec": 69.67,
+  "table1_health": {
+    "action_ok_pct": 100.0,
+    "illegal_actions": 0,
+    "total_steps": 184308,
+    "takeover_rate": 0.0,
+    "episodes": 110,
+    "overall_wr": 0.9909,
+    "boss4_wr": 0.975
+  },
+  "table2_combat": {
+    "avg_dmg_dealt": 358.0,
+    "avg_dmg_taken": 99.2,
+    "avg_blocks": 8.91,
+    "avg_specials": 33.55,
+    "avg_throws": 0.31,
+    "avg_dizzies_inf": 0.93,
+    "avg_dizzies_suf": 0.12
+  },
+  "table3_verbs": {
+    "active_verbs_count": 16,
+    "top10": [
+      [
+        "CROUCH_BACK",
+        68.43
+      ],
+      [
+        "NEUTRAL",
+        8.28
+      ],
+      [
+        "HADO_LP",
+        7.6
+      ],
+      [
+        "SRK_HP",
+        3.91
+      ],
+      [
+        "WALK_BACK",
+        2.82
+      ],
+      [
+        "ST_HK",
+        2.64
+      ],
+      [
+        "CR_HK",
+        1.99
+      ],
+      [
+        "THROW_FWD",
+        1.37
+      ],
+      [
+        "ST_MK",
+        0.77
+      ],
+      [
+        "CR_LP",
+        0.77
+      ]
+    ],
+    "all_actions": [
+      [
+        "CROUCH_BACK",
+        68.43
+      ],
+      [
+        "NEUTRAL",
+        8.28
+      ],
+      [
+        "HADO_LP",
+        7.6
+      ],
+      [
+        "SRK_HP",
+        3.91
+      ],
+      [
+        "WALK_BACK",
+        2.82
+      ],
+      [
+        "ST_HK",
+        2.64
+      ],
+      [
+        "CR_HK",
+        1.99
+      ],
+      [
+        "THROW_FWD",
+        1.37
+      ],
+      [
+        "ST_MK",
+        0.77
+      ],
+      [
+        "CR_LP",
+        0.77
+      ],
+      [
+        "CR_MK",
+        0.46
+      ],
+      [
+        "CR_HP",
+        0.29
+      ],
+      [
+        "HADO_HP",
+        0.21
+      ],
+      [
+        "CROUCH_FWD",
+        0.14
+      ],
+      [
+        "WALK_FWD",
+        0.1
+      ],
+      [
+        "ST_HP",
+        0.07
+      ],
+      [
+        "SRK_LP",
+        0.05
+      ],
+      [
+        "ST_LP",
+        0.04
+      ],
+      [
+        "JUMP_FWD",
+        0.03
+      ],
+      [
+        "JUMP_BACK",
+        0.02
+      ],
+      [
+        "ST_LK",
+        0.01
+      ],
+      [
+        "THROW_BACK",
+        0.01
+      ],
+      [
+        "CROUCH",
+        0.0
+      ],
+      [
+        "JUMP_UP",
+        0.0
+      ],
+      [
+        "ST_MP",
+        0.0
+      ],
+      [
+        "CR_MP",
+        0.0
+      ],
+      [
+        "CR_LK",
+        0.0
+      ],
+      [
+        "HADO_MP",
+        0.0
+      ],
+      [
+        "TATSU_LK",
+        0.0
+      ]
+    ]
+  },
+  "table4_per_opponent": [
+    {
+      "opp_id": 1,
+      "name": "E.HONDA",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 352.0,
+      "avg_dmg_taken": 78.7,
+      "avg_blocks": 1.9,
+      "avg_specials": 30.3,
+      "avg_throws": 1.1,
+      "avg_dizzies_inf": 0.4,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 14758
+    },
+    {
+      "opp_id": 2,
+      "name": "BLANKA",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 352.0,
+      "avg_dmg_taken": 74.7,
+      "avg_blocks": 3.7,
+      "avg_specials": 28.3,
+      "avg_throws": 0.0,
+      "avg_dizzies_inf": 1.3,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 12985
+    },
+    {
+      "opp_id": 3,
+      "name": "GUILE",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 1,
+      "avg_dmg_dealt": 367.5,
+      "avg_dmg_taken": 125.4,
+      "avg_blocks": 12.3,
+      "avg_specials": 55.1,
+      "avg_throws": 0.1,
+      "avg_dizzies_inf": 0.2,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 22997
+    },
+    {
+      "opp_id": 4,
+      "name": "KEN",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 1,
+      "avg_dmg_dealt": 357.8,
+      "avg_dmg_taken": 88.5,
+      "avg_blocks": 5.8,
+      "avg_specials": 32.6,
+      "avg_throws": 0.4,
+      "avg_dizzies_inf": 0.8,
+      "avg_dizzies_suf": 0.1,
+      "illegal_acts": 0,
+      "total_steps": 14158
+    },
+    {
+      "opp_id": 5,
+      "name": "CHUN-LI",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 352.0,
+      "avg_dmg_taken": 63.6,
+      "avg_blocks": 2.6,
+      "avg_specials": 33.2,
+      "avg_throws": 0.2,
+      "avg_dizzies_inf": 0.6,
+      "avg_dizzies_suf": 0.1,
+      "illegal_acts": 0,
+      "total_steps": 14494
+    },
+    {
+      "opp_id": 6,
+      "name": "ZANGIEF",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 352.0,
+      "avg_dmg_taken": 23.1,
+      "avg_blocks": 0.9,
+      "avg_specials": 23.3,
+      "avg_throws": 0.0,
+      "avg_dizzies_inf": 2.5,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 10347
+    },
+    {
+      "opp_id": 7,
+      "name": "DHALSIM",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 1,
+      "avg_dmg_dealt": 368.7,
+      "avg_dmg_taken": 149.5,
+      "avg_blocks": 13.8,
+      "avg_specials": 33.2,
+      "avg_throws": 0.1,
+      "avg_dizzies_inf": 2.1,
+      "avg_dizzies_suf": 0.2,
+      "illegal_acts": 0,
+      "total_steps": 19105
+    },
+    {
+      "opp_id": 8,
+      "name": "M.BISON",
+      "wins": 9,
+      "matches": 10,
+      "win_rate": 0.9,
+      "rounds_won": 19,
+      "rounds_lost": 5,
+      "avg_dmg_dealt": 376.4,
+      "avg_dmg_taken": 166.1,
+      "avg_blocks": 12.0,
+      "avg_specials": 32.3,
+      "avg_throws": 0.0,
+      "avg_dizzies_inf": 0.9,
+      "avg_dizzies_suf": 0.6,
+      "illegal_acts": 0,
+      "total_steps": 16117
+    },
+    {
+      "opp_id": 9,
+      "name": "SAGAT",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 351.3,
+      "avg_dmg_taken": 96.3,
+      "avg_blocks": 17.3,
+      "avg_specials": 39.1,
+      "avg_throws": 0.0,
+      "avg_dizzies_inf": 0.7,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 18130
+    },
+    {
+      "opp_id": 10,
+      "name": "BALROG",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 1,
+      "avg_dmg_dealt": 362.4,
+      "avg_dmg_taken": 188.4,
+      "avg_blocks": 9.2,
+      "avg_specials": 31.2,
+      "avg_throws": 1.0,
+      "avg_dizzies_inf": 0.7,
+      "avg_dizzies_suf": 0.3,
+      "illegal_acts": 0,
+      "total_steps": 15152
+    },
+    {
+      "opp_id": 11,
+      "name": "VEGA",
+      "wins": 10,
+      "matches": 10,
+      "win_rate": 1.0,
+      "rounds_won": 20,
+      "rounds_lost": 0,
+      "avg_dmg_dealt": 345.5,
+      "avg_dmg_taken": 37.0,
+      "avg_blocks": 18.5,
+      "avg_specials": 30.5,
+      "avg_throws": 0.5,
+      "avg_dizzies_inf": 0.0,
+      "avg_dizzies_suf": 0.0,
+      "illegal_acts": 0,
+      "total_steps": 26065
+    }
+  ]
+}

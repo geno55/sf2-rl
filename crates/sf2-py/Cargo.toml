@@ -1,0 +1,13 @@
+[package]
+name = "sf2-py"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-JSON C-ABI bindings writing directly into caller-owned pinned buffers"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sf2-defs = { path = "../sf2-defs" }
+sf2-sim = { path = "../sf2-sim" }
+sf2-env = { path = "../sf2-env" }

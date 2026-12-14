@@ -1,0 +1,11 @@
+[package]
+name = "sf2-viewer"
+version = "0.1.0"
+edition = "2021"
+description = "Zero-dependency local HTTP/1.1 visual replay verifier server for SF2:WW"
+
+[[bin]]
+name = "sf2-viewer"
+path = "src/main.rs"
+
+[dependencies]

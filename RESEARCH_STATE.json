@@ -1,0 +1,63 @@
+{
+  "project": "sf2",
+  "rom_sha256": "2b34161e96ef3f0f48cecd67e531a9bb94310652d8686f301bac426e4ab97e77",
+  "phase": "complete_certified_1cc",
+  "engine_git_sha": "dev-uncommitted",
+  "obs_schema_hash": "0x5f20008000290002",
+  "compute": {
+    "mode": "local_gpu",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU (8GB, BF16)",
+    "cpu_cores": 16,
+    "spent_usd": 0.0,
+    "max_usd": 0.0
+  },
+  "oracle_baseline": {
+    "core": "snes9x_libretro.dll",
+    "headless_fps": 4238.2,
+    "video_fps": 2881.6,
+    "cold_boot_deterministic": true,
+    "difficulty_addr": "0x7F7F50",
+    "difficulty_hardest": 7
+  },
+  "throughput": {
+    "rust_pure_sim_sps": 40400000,
+    "rust_ppo_faststack_sps": 125537,
+    "real_rom_fast_numpy_ppo_sps": 5196
+  },
+  "sota": {
+    "checkpoint": "runs/sf2_routed_sota/best.pt",
+    "ckpt_sha256_16": "ba25ab410e22de37",
+    "architecture": "MatchupRoutedPolicy(11 pure-neural Sf2FastStackAC specialists + generalist, hidden=192, frame_stack=4, obs_dim=80, num_actions=29)",
+    "flagship_cold_boot_1cc": {
+      "victory": true,
+      "difficulty": 7,
+      "continues_used": 0,
+      "matches_won": 11,
+      "frames": 75502,
+      "ending_c4": 6,
+      "ending_char": 0,
+      "bison_flag_1a78": 255,
+      "ram_hash": "36f4210224f6eaa3",
+      "bot_free_replay_ok": true
+    },
+    "certify_100_locked_seeds": {
+      "1cc_wins": 95,
+      "seeds": 100,
+      "1cc_win_rate": 0.95,
+      "ci95_clopper_pearson": [0.8872, 0.9836],
+      "avg_matches_won": 10.78,
+      "total_matches_won": 1078,
+      "total_matches_played": 1083,
+      "per_match_win_rate": 0.9954,
+      "undefeated_opponents_100pct": ["CHUN-LI", "E.HONDA", "GUILE", "KEN", "SAGAT", "VEGA", "ZANGIEF"],
+      "per_opponent_losses": {"BALROG": 2, "BLANKA": 1, "DHALSIM": 1, "M.BISON": 1}
+    },
+    "truth_gate_passed": true,
+    "visual_verifier_browser_pass": true,
+    "behavior_checker_verdict": "PASS"
+  },
+  "open_hypotheses": [
+    "Harmonize obs[74..78] feature encodings between Rust sf2-env and SNES rom_env.py to close reverse ROM->Rust eval gap.",
+    "Optionally enable 2-snapshot pure-neural logit ensembling in MatchupRoutedRunner for Balrog/Bison/Blanka/Dhalsim to push 95/100 -> 98-100/100."
+  ]
+}

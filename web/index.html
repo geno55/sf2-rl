@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SF2: The World Warrior — Visual Replay Verifier</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <img id="title-banner" alt="Street Fighter II" />
+        <div class="brand-meta">
+          <span class="brand-title">SF2:WW SNES VERIFIER</span>
+          <span id="asset-badge" class="badge badge-loading">LOADING ASSETS…</span>
+        </div>
+      </div>
+
+      <div class="replay-bar">
+        <label class="field-label" for="replay-select">REPLAY</label>
+        <select id="replay-select" title="Select replay from replays/"></select>
+        <button id="btn-refresh" class="btn btn-sm" title="Refresh replay list">↻</button>
+        <label class="btn btn-sm btn-upload" title="Upload local .sf2replay JSON">
+          LOAD FILE
+          <input id="replay-upload" type="file" accept=".sf2replay,.json" hidden />
+        </label>
+      </div>
+
+      <div class="overlay-toggles">
+        <button id="tog-boxes" class="btn btn-toggle active" title="Toggle Hit/Hurt/Push boxes (H)">BOXES</button>
+        <button id="tog-stun" class="btn btn-toggle active" title="Toggle Stun/Dizzy meters (S)">STUN</button>
+        <button id="tog-rl" class="btn btn-toggle active" title="Toggle RL action & reward overlay (R)">RL HUD</button>
+        <button id="tog-crt" class="btn btn-toggle" title="Toggle subtle CRT scanlines (C)">CRT</button>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section id="stage-column">
+        <div id="arcade-bezel">
+          <div id="canvas-wrap">
+            <canvas id="viewport" width="768" height="672"></canvas>
+            <div id="crt-overlay" class="hidden"></div>
+            <div id="drop-hint" class="hidden">DROP .sf2replay FILE TO LOAD</div>
+          </div>
+        </div>
+
+        <div id="transport">
+          <div class="transport-row">
+            <div class="transport-btns">
+              <button id="btn-start" class="btn btn-icon" title="Jump to start (Home)">⏮</button>
+              <button id="btn-prev" class="btn btn-icon" title="Step back 1 frame (←)">◀</button>
+              <button id="btn-play" class="btn btn-primary" title="Play / Pause (Space)">▶ PLAY</button>
+              <button id="btn-next" class="btn btn-icon" title="Step forward 1 frame (→)">▶</button>
+              <button id="btn-end" class="btn btn-icon" title="Jump to end (End)">⏭</button>
+            </div>
+
+            <div class="speed-group" role="group" aria-label="Playback speed">
+              <button class="btn btn-speed" data-speed="0.5">0.5×</button>
+              <button class="btn btn-speed active" data-speed="1">1×</button>
+              <button class="btn btn-speed" data-speed="2">2×</button>
+              <button class="btn btn-speed" data-speed="4">4×</button>
+            </div>
+
+            <div id="tick-readout">
+              <span id="tick-label">F 0 / 0</span>
+              <span id="time-label">00:00.00</span>
+            </div>
+          </div>
+
+          <div id="scrubber-wrap">
+            <div id="event-markers"></div>
+            <input id="scrubber" type="range" min="0" max="0" value="0" step="1" />
+          </div>
+        </div>
+      </section>
+
+      <aside id="inspector">
+        <div class="panel matchup-card">
+          <div class="matchup-portraits">
+            <div class="portrait-box p1">
+              <img id="p1-portrait" alt="Ryu portrait" />
+              <span id="p1-name" class="fighter-tag">RYU</span>
+            </div>
+            <img id="vs-emblem" alt="VS" />
+            <div class="portrait-box p2">
+              <img id="p2-portrait" alt="Opponent portrait" />
+              <span id="p2-name" class="fighter-tag">OPPONENT</span>
+            </div>
+          </div>
+          <div id="meta-strip" class="meta-strip"></div>
+        </div>
+
+        <div class="panel telemetry-grid">
+          <div class="fighter-card p1">
+            <div class="card-head">
+              <span>P1 · RYU</span>
+              <span id="p1-rounds" class="rounds-tag">R:0</span>
+            </div>
+            <div class="meter-row">
+              <span>HP</span>
+              <div class="bar"><div id="p1-hp-bar" class="bar-fill hp"></div></div>
+              <span id="p1-hp-val" class="mono">176</span>
+            </div>
+            <div class="meter-row">
+              <span>STUN</span>
+              <div class="bar"><div id="p1-stun-bar" class="bar-fill stun"></div></div>
+              <span id="p1-stun-val" class="mono">0/30</span>
+            </div>
+            <div id="p1-state-line" class="state-line mono">STAND · (208, 192)</div>
+          </div>
+
+          <div class="fighter-card p2">
+            <div class="card-head">
+              <span id="p2-card-title">P2 · CPU</span>
+              <span id="p2-rounds" class="rounds-tag">R:0</span>
+            </div>
+            <div class="meter-row">
+              <span>HP</span>
+              <div class="bar"><div id="p2-hp-bar" class="bar-fill hp"></div></div>
+              <span id="p2-hp-val" class="mono">176</span>
+            </div>
+            <div class="meter-row">
+              <span>STUN</span>
+              <div class="bar"><div id="p2-stun-bar" class="bar-fill stun"></div></div>
+              <span id="p2-stun-val" class="mono">0/30</span>
+            </div>
+            <div id="p2-state-line" class="state-line mono">STAND · (304, 192)</div>
+          </div>
+        </div>
+
+        <div class="panel rl-card">
+          <div class="panel-title">RL POLICY TELEMETRY</div>
+          <div class="rl-metrics">
+            <div class="rl-item">
+              <span class="rl-k">ACTION</span>
+              <span id="rl-action" class="rl-v mono">—</span>
+            </div>
+            <div class="rl-item">
+              <span class="rl-k">REWARD Δ</span>
+              <span id="rl-reward" class="rl-v mono">0.000</span>
+            </div>
+            <div class="rl-item">
+              <span class="rl-k">CAM / HITSTOP</span>
+              <span id="rl-cam" class="rl-v mono">128 / 0f</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel events-panel">
+          <div class="panel-title">
+            <span>COMBAT EVENTS</span>
+            <span id="events-count" class="mono muted">0</span>
+          </div>
+          <ul id="events-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

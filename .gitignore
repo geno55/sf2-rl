@@ -1,0 +1,38 @@
+# Clean-room IP hygiene: NEVER commit decompiled game source, binaries, or extracted assets.
+.game_data/
+reference/bin/
+reference/obj/
+*.rws
+*.wld
+*.plr
+*.dll
+*.exe
+
+# Local secrets, cloud state, and private evaluation seeds
+.env
+.env.*
+*.key
+private_eval_seeds/
+
+# Build & training artifacts
+target/
+__pycache__/
+*.pyc
+.venv*/
+runs/
+checkpoints/
+results.tsv
+*.pt
+*.npz
+
+# SNES ROMs, savestates, native libs, and machine-local cargo config
+*.sfc
+*.smc
+*.state
+*.mss
+*.srm
+*.so
+*.dylib
+*.pyd
+out/
+.cargo/config.toml
